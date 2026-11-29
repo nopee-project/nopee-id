@@ -1,0 +1,77 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import Header from '../../../components/Header';
+import Footer from '../../../components/Footer';
+import ProductCard from '../../../components/ProductCard';
+import { getProducts, getProductBySlug, getCategories, getSocialLinks, getSettings, formatRp, whatsappOrderUrl, SITE_URL } from '../../../lib/data';
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const product = await getProductBySlug(params.slug);
+  if (!product) return { title: 'Produk Tidak Ditemukan' };
+  const title = `${product.name} | Nopee`;
+  const description = (product.description || `${product.name} — ${product.category}, ${formatRp(product.price)}. Tersedia di Nopee.`).slice(0, 160);
+  const url = `${SITE_URL}/product/${product.slug}`;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', title, description, url, images: [{ url: product.image, alt: product.name }] },
+    twitter: { card: 'summary_large_image', title, description, images: [product.image] },
+  };
+}
+
+export default async function ProductPage({ params }) {
+  const product = await getProductBySlug(params.slug);
+  if (!product) notFound();
+  const [products, categories, socialLinks, settings] = await Promise.all([getProducts(), getCategories(), getSocialLinks(), getSettings()]);
+  const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description || product.name,
+    image: product.image,
+    category: product.category,
+    offers: { '@type': 'Offer', priceCurrency: 'IDR', price: product.price, availability: 'https://schema.org/InStock', url: `${SITE_URL}/product/${product.slug}` },
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Header categories={categories} />
+      <main className="wrap">
+        <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/">Beranda</Link> / <Link href="/products">Produk</Link> / <Link href={`/category/${product.category.toLowerCase().replace(/ /g, '-')}`}>{product.category}</Link> / {product.name}
+        </nav>
+        <div className="detail">
+          <div className="detail-image">
+            <Image src={product.image} alt={product.name} width={800} height={800} priority sizes="(max-width: 640px) 100vw, 50vw" />
+          </div>
+          <div>
+            <p className="card-category">{product.category}</p>
+            <h1>{product.name}</h1>
+            <p className="price" style={{ fontSize: 24 }}>{formatRp(product.price)}</p>
+            <h2>Deskripsi Produk</h2>
+            <p>{product.description || 'Produk fashion premium dari Nopee.'}</p>
+            <p><strong>Kategori:</strong> {product.category}</p>
+            <p><strong>Status:</strong> Tersedia</p>
+            <a href={whatsappOrderUrl(settings, product)} target="_blank" rel="noopener noreferrer" className="btn btn-wa">Pesan via WhatsApp</a>
+            <p><Link href="/">← Kembali ke Beranda</Link></p>
+          </div>
+        </div>
+        {related.length > 0 ? (
+          <section>
+            <h2>Produk Terkait</h2>
+            <div className="grid">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+          </section>
+        ) : null}
+      </main>
+      <Footer socialLinks={socialLinks} />
+    </>
+  );
+}
