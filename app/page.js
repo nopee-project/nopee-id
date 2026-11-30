@@ -19,30 +19,42 @@ export default async function HomePage() {
   return (
     <>
       <Header categories={categories} />
-      <main className="wrap">
-        <section className="hero" id="products">
+      <main>
+        <BannerCarousel banners={BANNERS}>
+          <p className="hero-eyebrow">NOPEE.</p>
           <h1>Fashion Premium</h1>
           <p>Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.</p>
-          <Link href="/products" className="btn">Lihat Produk</Link>
-          <a href={settings.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa">WhatsApp</a>
-        </section>
-        <BannerCarousel banners={BANNERS} />
-        <section>
-          <h2>Produk Terbaru</h2>
-          <p>Koleksi terbaru dari katalog Nopee</p>
-          <div className="grid">
-            {latest.map((p) => <ProductCard key={p.id} product={p} />)}
+          <div className="hero-actions">
+            <Link href="/products" className="btn">Lihat Produk</Link>
+            <a href={settings.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp</a>
           </div>
-          <p style={{ marginTop: 20 }}><Link href="/products" className="btn">Lihat Semua Produk</Link></p>
+        </BannerCarousel>
+        <section id="products">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Produk Terbaru</h2>
+              <p>Koleksi terbaru dari katalog Nopee</p>
+            </div>
+            <div className="grid">
+              {latest.map((p) => <ProductCard key={p.id} product={p} />)}
+            </div>
+            <p style={{ textAlign: 'center', marginTop: 40 }}><Link href="/products" className="btn btn-outline">Lihat Semua Produk</Link></p>
+          </div>
+        </section>
+        <section className="about-section">
+          <div className="about-inner">
+            <h2 className="font-luxury">Tentang Nopee</h2>
+            <p>Nopee menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau.</p>
+          </div>
         </section>
         <section>
-          <h2>Tentang Nopee</h2>
-          <p>Nopee menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau.</p>
-        </section>
-        <section>
-          <h2>Siap Berbelanja?</h2>
-          <p>Hubungi kami melalui WhatsApp untuk pemesanan dan informasi produk terbaru.</p>
-          <a href={whatsappOrderUrl(settings)} target="_blank" rel="noopener noreferrer" className="btn btn-wa">Chat WhatsApp</a>
+          <div className="wrap">
+            <div className="cta-box">
+              <h2 className="font-luxury">Siap Berbelanja?</h2>
+              <p>Hubungi kami melalui WhatsApp untuk pemesanan dan informasi produk terbaru.</p>
+              <a href={whatsappOrderUrl(settings)} target="_blank" rel="noopener noreferrer" className="btn">Chat WhatsApp</a>
+            </div>
+          </div>
         </section>
       </main>
       <Footer socialLinks={socialLinks} />
