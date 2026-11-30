@@ -1,4 +1,8 @@
 import './globals.css';
+import { Inter, Cormorant_Garamond } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const luxury = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-luxury', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL('https://www.nopee.id'),
@@ -12,7 +16,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body className={`${inter.variable} ${luxury.variable}`}>{children}</body>
     </html>
   );
 }
