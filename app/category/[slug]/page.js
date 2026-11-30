@@ -31,14 +31,17 @@ export default async function CategoryPage({ params }) {
     <>
       <Header categories={categories} />
       <main className="wrap">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Beranda</Link> / <Link href="/products">Produk</Link> / {category.name}
-        </nav>
-        <h1>{category.name}</h1>
-        <h2>Koleksi {category.name}</h2>
-        <p>{filtered.length} produk ditemukan</p>
+        <div className="page-head">
+          <nav className="breadcrumbs" aria-label="Breadcrumb" style={{ margin: 0 }}>
+            <Link href="/">Beranda</Link> / <Link href="/products">Produk</Link> / {category.name}
+          </nav>
+          <h1>{category.name}</h1>
+          <h2 className="font-luxury">Koleksi {category.name}</h2>
+          <p>{filtered.length} produk ditemukan</p>
+        </div>
         <div className="grid">{filtered.map((p) => <ProductCard key={p.id} product={p} />)}</div>
         {filtered.length === 0 ? <p>Belum ada produk di kategori ini.</p> : null}
+        <div style={{ height: 64 }} />
       </main>
       <Footer socialLinks={socialLinks} />
     </>
