@@ -24,25 +24,28 @@ export default async function ProductsPage({ searchParams }) {
     <>
       <Header categories={categories} />
       <main className="wrap">
-        <h1>Semua Produk</h1>
-        <p>Jelajahi seluruh koleksi fashion Nopee</p>
+        <div className="page-head">
+          <h1>Semua Produk</h1>
+          <p>Jelajahi seluruh koleksi fashion Nopee</p>
+        </div>
         <form className="search-form" action="/products" method="get" role="search">
           <input type="search" name="q" placeholder="Cari produk..." defaultValue={searchParams?.q || ''} aria-label="Cari produk" />
           {cat ? <input type="hidden" name="category" value={cat} /> : null}
           <button type="submit" className="btn">Cari</button>
         </form>
-        <h2>Kategori Produk</h2>
+        <h2 className="font-luxury" style={{ textAlign: 'center' }}>Kategori Produk</h2>
         <div className="pills" aria-label="Filter kategori">
           <Link href="/products" className={'pill' + (!cat ? ' active' : '')}>Semua</Link>
           {categories.map((c) => (
             <Link key={c.slug} href={`/products?category=${c.slug}`} className={'pill' + (cat === c.slug ? ' active' : '')}>{c.name}</Link>
           ))}
         </div>
-        <p>Menampilkan {filtered.length} dari {products.length} produk</p>
+        <p className="count-line">Menampilkan {filtered.length} dari {products.length} produk</p>
         <div className="grid">
           {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
         {filtered.length === 0 ? <p>Tidak ada produk yang cocok. <Link href="/products">Lihat semua produk</Link></p> : null}
+        <div style={{ height: 64 }} />
       </main>
       <Footer socialLinks={socialLinks} />
     </>
