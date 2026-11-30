@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Header({ categories }) {
   return (
     <header className="site-header">
-      <div className="wrap header-inner">
+      <div className="header-inner">
         <Link href="/" className="logo">Nopee<span>.</span></Link>
         <nav aria-label="Navigasi utama">
           <Link href="/">Home</Link>
