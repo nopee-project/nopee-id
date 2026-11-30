@@ -1,5 +1,7 @@
-// Standalone Login Admin page — no header/footer, no auth implemented yet.
-// /admin redirects here.
+import LoginForm from '../../components/LoginForm';
+
+// Server wrapper so the page keeps its own <title>/robots metadata
+// (a 'use client' page cannot export metadata).
 export const metadata = {
   title: 'Login Admin',
   description: 'Login admin Nopee.',
@@ -8,18 +10,5 @@ export const metadata = {
 };
 
 export default function LoginPage() {
-  return (
-    <main className="login-page">
-      <div className="login-card">
-        <h1>Login Admin</h1>
-        <form method="post" action="/login">
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required autoComplete="email" />
-          <label htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" required autoComplete="current-password" />
-          <button type="submit">Login</button>
-        </form>
-      </div>
-    </main>
-  );
+  return <LoginForm />;
 }
