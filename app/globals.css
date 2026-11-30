@@ -15,6 +15,7 @@ img { max-width: 100%; height: auto; display: block; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
 .logo { font-size: 28px; font-weight: 800; letter-spacing: .02em; color: #fff; }
 .logo span { color: #D4B08C; }
+.logo-img { height: 64px; width: auto; display: block; }
 .site-header nav { display: flex; gap: 40px; align-items: center; font-size: 14px; }
 .site-header nav a:hover { color: #D4B08C; }
 .dropdown { position: relative; }
