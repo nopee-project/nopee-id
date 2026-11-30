@@ -4,7 +4,7 @@ export default function Header({ categories }) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="logo">Nopee<span>.</span></Link>
+        <Link href="/" className="logo" aria-label="Nopee — Beranda"><img src="/n-logo.jpg" alt="Nopee" className="logo-img" /></Link>
         <nav aria-label="Navigasi utama">
           <Link href="/">Home</Link>
           <span className="dropdown">
