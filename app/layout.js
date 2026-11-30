@@ -10,6 +10,7 @@ export const metadata = {
   description: 'Nopee menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau.',
   openGraph: { type: 'website', locale: 'id_ID', siteName: 'Nopee', url: 'https://www.nopee.id' },
   twitter: { card: 'summary_large_image' },
+  icons: { icon: '/icon.png', shortcut: '/favicon.ico', apple: '/icon.png' },
   robots: { index: true, follow: true },
 };
 
