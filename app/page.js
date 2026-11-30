@@ -9,8 +9,8 @@ export const metadata = {
   title: { absolute: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak' },
   description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik. Fashion wanita, pria, anak dan busana muslim — pesan via WhatsApp.',
   alternates: { canonical: SITE_URL + '/' },
-  openGraph: { title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: BANNERS[0].src, alt: 'Banner 1' }] },
-  twitter: { card: 'summary_large_image', title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', images: [BANNERS[0].src] },
+  openGraph: { title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: SITE_URL + BANNERS[0].src, alt: 'Banner 1' }] },
+  twitter: { card: 'summary_large_image', title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', images: [SITE_URL + BANNERS[0].src] },
 };
 
 export default async function HomePage() {
