@@ -10,7 +10,8 @@ Supabase `https://shgwxrvhlpcfmyslixfl.supabase.co` (publishable key in `.env.lo
 - `/products` search + category pills (server-side via searchParams), “Menampilkan N dari 9 produk”
 - `/product/[slug]` 2-column, image, category, name, price, description, Kategori, Status: Tersedia, “Pesan via WhatsApp”, breadcrumbs, related products (same category). Slug `kebaya-lace-` (trailing hyphen) kept working.
 - `/category/[slug]` H1 = category name, “N produk ditemukan”, grid
-- `/login` standalone Login Admin (Email + Password + Login, no auth yet); `/admin` → `/login` via a config-level redirect (307 + Location, verified)
+- `/login` real Supabase Auth email/password sign-in (publishable key only); on success → `/admin`, on failure shows the error. `/admin` is server-guarded — signed-out visitors get HTTP 307 → `/login`. Admin dashboard: "Dashboard Admin Nopee", Settings + Logout, "+ Tambah Produk", "Daftar Produk" table (No | Foto | Nama | Kategori | Harga | Edit/Hapus), search, category filter, sort (Terbaru/Terlama/A-Z/Z-A/price), per-page 10/25/50, product form (Nama, Slug auto-generated but editable, Harga, Kelola Kategori, Category, Deskripsi, Pilih Gambar → Supabase `product-images` bucket, timestamp-prefixed), name/price/category required, delete asks for confirmation, "Kelola Kategori" modal (add + delete), "Social Links" settings modal (Nama/URL/Icon/order/Active/Delete, Save All). 10-minute inactivity auto-logout, like the live admin. Dark theme throughout.
+- Dark theme (2026-11-30): matches the live Vite site — body #000, text #fff, Inter + Cormorant Garamond headings, accent gold #D4B08C, cards bg-zinc-900 border-zinc-800, hero is a full-screen banner with dark gradient overlay, gold buttons, WhatsApp button outlined white.
 
 ## SEO fixes vs live site
 - Per-page `<title>` (product: “`<name> | Nopee`” — fixes the blank-title bug), meta description, canonical `https://www.nopee.id/...`, Open Graph + Twitter cards
