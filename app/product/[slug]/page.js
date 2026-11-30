@@ -53,24 +53,31 @@ export default async function ProductPage({ params }) {
             <Image src={product.image} alt={product.name} width={800} height={800} priority sizes="(max-width: 640px) 100vw, 50vw" />
           </div>
           <div>
-            <p className="card-category">{product.category}</p>
+            <Link href="/" className="back-link">← Kembali ke Beranda</Link>
+            <p className="detail-cat">{product.category}</p>
             <h1>{product.name}</h1>
-            <p className="price" style={{ fontSize: 24 }}>{formatRp(product.price)}</p>
-            <h2>Deskripsi Produk</h2>
-            <p>{product.description || 'Produk fashion premium dari Nopee.'}</p>
-            <p><strong>Kategori:</strong> {product.category}</p>
-            <p><strong>Status:</strong> Tersedia</p>
+            <p className="price-big">{formatRp(product.price)}</p>
+            <div style={{ borderTop: '1px solid #27272a', paddingTop: 24 }}>
+              <h2>Deskripsi Produk</h2>
+              <p className="detail-desc">{product.description?.trim() ? product.description : 'Deskripsi produk belum tersedia.'}</p>
+              <div className="detail-rows">
+                <div className="detail-row"><span>Kategori</span><span>{product.category}</span></div>
+                <div className="detail-row"><span>Status</span><span className="status-ok">Tersedia</span></div>
+              </div>
+            </div>
             <a href={whatsappOrderUrl(settings, product)} target="_blank" rel="noopener noreferrer" className="btn btn-wa">Pesan via WhatsApp</a>
-            <p><Link href="/">← Kembali ke Beranda</Link></p>
           </div>
         </div>
         {related.length > 0 ? (
-          <section>
+          <section className="related">
             <h2>Produk Terkait</h2>
             <div className="grid">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
           </section>
         ) : null}
       </main>
+      <div className="mobile-wa">
+        <a href={whatsappOrderUrl(settings, product)} target="_blank" rel="noopener noreferrer" className="btn btn-wa">Pesan via WhatsApp</a>
+      </div>
       <Footer socialLinks={socialLinks} />
     </>
   );
