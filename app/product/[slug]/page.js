@@ -38,6 +38,7 @@ export default async function ProductPage({ params }) {
     description: product.description || product.name,
     image: product.image,
     category: product.category,
+    brand: { '@type': 'Brand', name: 'Nopee' },
     offers: { '@type': 'Offer', priceCurrency: 'IDR', price: product.price, availability: 'https://schema.org/InStock', url: `${SITE_URL}/product/${product.slug}` },
   };
   return (
@@ -46,7 +47,7 @@ export default async function ProductPage({ params }) {
       <Header categories={categories} />
       <main className="wrap">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Beranda</Link> / <Link href="/products">Produk</Link> / <Link href={`/category/${product.category.toLowerCase().replace(/ /g, '-')}`}>{product.category}</Link> / {product.name}
+          <Link href="/">Nopee</Link> / <Link href="/products">Produk</Link> / <Link href={`/category/${product.category.toLowerCase().replace(/ /g, '-')}`}>{product.category}</Link> / {product.name}
         </nav>
         <div className="detail">
           <div className="detail-image">
@@ -61,6 +62,7 @@ export default async function ProductPage({ params }) {
               <h2>Deskripsi Produk</h2>
               <p className="detail-desc">{product.description?.trim() ? product.description : 'Deskripsi produk belum tersedia.'}</p>
               <div className="detail-rows">
+                <div className="detail-row"><span>Brand</span><span>Nopee</span></div>
                 <div className="detail-row"><span>Kategori</span><span>{product.category}</span></div>
                 <div className="detail-row"><span>Status</span><span className="status-ok">Tersedia</span></div>
               </div>
