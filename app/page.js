@@ -6,11 +6,11 @@ import BannerCarousel from '../components/BannerCarousel';
 import { getProducts, getCategories, getSocialLinks, getSettings, whatsappOrderUrl, BANNERS, SITE_URL } from '../lib/data';
 
 export const metadata = {
-  title: { absolute: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak' },
-  description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik. Fashion wanita, pria, anak dan busana muslim — pesan via WhatsApp.',
+  title: { absolute: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak' },
+  description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik. Fashion wanita, pria, anak dan busana muslim — pesan via WhatsApp.',
   alternates: { canonical: SITE_URL + '/' },
-  openGraph: { title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: SITE_URL + BANNERS[0].src, alt: 'Banner 1' }] },
-  twitter: { card: 'summary_large_image', title: 'Nopee. - Fashion Premium untuk Wanita, Pria & Anak', description: 'Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', images: [SITE_URL + BANNERS[0].src] },
+  openGraph: { title: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak', description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: SITE_URL + BANNERS[0].src, alt: 'Banner 1' }] },
+  twitter: { card: 'summary_large_image', title: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak', description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', images: [SITE_URL + BANNERS[0].src] },
 };
 
 export default async function HomePage() {
@@ -21,9 +21,9 @@ export default async function HomePage() {
       <Header categories={categories} />
       <main>
         <BannerCarousel banners={BANNERS}>
-          <p className="hero-eyebrow">NOPEE.</p>
-          <h1>Fashion Premium</h1>
-          <p>Koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.</p>
+          <h1>Nopee</h1>
+          <p className="hero-tagline">Fashion Premium</p>
+          <p>Nopee menghadirkan koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.</p>
           <div className="hero-actions">
             <Link href="/products" className="btn">Lihat Produk</Link>
             <a href={settings.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp</a>
@@ -44,7 +44,7 @@ export default async function HomePage() {
         <section className="about-section">
           <div className="about-inner">
             <h2 className="font-luxury">Tentang Nopee</h2>
-            <p>Nopee menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau.</p>
+            <p>Nopee adalah brand fashion premium Indonesia yang menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau. Pesan mudah via WhatsApp.</p>
           </div>
         </section>
         <section>
