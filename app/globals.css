@@ -33,6 +33,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, #000, rgba(0,0,0,.7), rgba(0,0,0,.2)); }
 .hero-content { position: relative; z-index: 10; max-width: 896px; margin: 0 auto; padding: 40px 24px; }
 .hero-eyebrow { letter-spacing: .5em; color: #D4B08C; font-size: 12px; text-transform: uppercase; margin: 0 0 20px; }
+.hero-tagline { letter-spacing: .4em; color: #D4B08C; font-size: 14px; text-transform: uppercase; margin: 0 0 24px !important; }
 .hero h1 { font-family: var(--font-luxury, 'Cormorant Garamond', Georgia, serif); font-size: 36px; font-weight: 600; line-height: .9; margin: 0 0 24px; }
 @media (min-width: 768px) { .hero h1 { font-size: 64px; } }
 .hero p { color: #d4d4d8; font-size: 18px; line-height: 1.6; max-width: 640px; margin: 0 auto 40px; }
