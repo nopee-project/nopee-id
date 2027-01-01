@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import ProductCard from '../../../components/ProductCard';
-import { getProducts, getProductBySlug, getCategories, getSocialLinks, getSettings, formatRp, whatsappOrderUrl, SITE_URL } from '../../../lib/data';
+import { getProducts, getProductBySlug, getCategories, getSocialLinks, getSettings, formatRp, whatsappOrderUrl, productAlt, SITE_URL } from '../../../lib/data';
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
     title: product.name,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', title, description, url, images: [{ url: product.image, alt: product.name }] },
+    openGraph: { type: 'website', title, description, url, images: [{ url: product.image, alt: productAlt(product) }] },
     twitter: { card: 'summary_large_image', title, description, images: [product.image] },
   };
 }
@@ -51,7 +51,7 @@ export default async function ProductPage({ params }) {
         </nav>
         <div className="detail">
           <div className="detail-image">
-            <Image src={product.image} alt={product.name} width={800} height={800} priority sizes="(max-width: 640px) 100vw, 50vw" />
+            <Image src={product.image} alt={productAlt(product)} width={800} height={800} priority sizes="(max-width: 640px) 100vw, 50vw" />
           </div>
           <div>
             <Link href="/" className="back-link">← Kembali ke Beranda</Link>
@@ -68,6 +68,7 @@ export default async function ProductPage({ params }) {
               </div>
             </div>
             <a href={whatsappOrderUrl(settings, product)} target="_blank" rel="noopener noreferrer" className="btn btn-wa">Pesan via WhatsApp</a>
+            <p className="detail-about-link">Produk ini dari <Link href="/tentang-nopee">Nopee</Link> — lihat <Link href="/products">semua produk Nopee</Link>.</p>
           </div>
         </div>
         {related.length > 0 ? (

@@ -37,7 +37,7 @@ export default async function CategoryPage({ params }) {
           </nav>
           <h1>{category.name}</h1>
           <h2 className="font-luxury">Koleksi {category.name}</h2>
-          <p>Koleksi {category.name} dari Nopee — {filtered.length} produk ditemukan</p>
+          <p>Koleksi {category.name} dari <Link href="/tentang-nopee">Nopee</Link> — {filtered.length} produk ditemukan</p>
         </div>
         <div className="grid">{filtered.map((p) => <ProductCard key={p.id} product={p} />)}</div>
         {filtered.length === 0 ? <p>Belum ada produk di kategori ini.</p> : null}

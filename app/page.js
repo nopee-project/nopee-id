@@ -9,8 +9,20 @@ export const metadata = {
   title: { absolute: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak' },
   description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik. Fashion wanita, pria, anak dan busana muslim — pesan via WhatsApp.',
   alternates: { canonical: SITE_URL + '/' },
-  openGraph: { title: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak', description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: SITE_URL + BANNERS[0].src, alt: 'Banner 1' }] },
+  openGraph: { title: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak', description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', url: SITE_URL + '/', images: [{ url: SITE_URL + BANNERS[0].src, alt: BANNERS[0].alt }] },
   twitter: { card: 'summary_large_image', title: 'Nopee - Fashion Premium untuk Wanita, Pria & Anak', description: 'Nopee — koleksi fashion premium untuk seluruh keluarga dengan desain elegan dan kualitas terbaik.', images: [SITE_URL + BANNERS[0].src] },
+};
+
+const FAQ = [
+  { q: 'Apa itu Nopee?', a: 'Nopee adalah brand fashion premium Indonesia yang menghadirkan koleksi fashion untuk wanita, pria dan anak. Katalog resminya ada di nopee.id.' },
+  { q: 'Produk apa saja yang dijual Nopee?', a: 'Nopee menjual fashion wanita, fashion pria, fashion anak, busana muslim, tas, aksesoris dan baju bocil.' },
+  { q: 'Bagaimana cara pesan di Nopee?', a: 'Pilih produk di katalog Nopee, lalu tekan tombol Pesan via WhatsApp untuk menghubungi admin Nopee dan menanyakan ketersediaan produk.' },
+  { q: 'Kategori apa saja di Nopee?', a: 'Kategori Nopee meliputi Fashion Wanita, Fashion Pria, Fashion Anak, Busana Muslim, Tas, Aksesoris dan Baju Bocil.' },
+];
+const FAQ_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
 export default async function HomePage() {
@@ -18,6 +30,7 @@ export default async function HomePage() {
   const latest = [...products].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 6);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }} />
       <Header categories={categories} />
       <main>
         <BannerCarousel banners={BANNERS}>
@@ -45,6 +58,21 @@ export default async function HomePage() {
           <div className="about-inner">
             <h2 className="font-luxury">Tentang Nopee</h2>
             <p>Nopee adalah brand fashion premium Indonesia yang menghadirkan koleksi fashion berkualitas untuk wanita, pria dan anak dengan desain modern, material nyaman dan harga terjangkau. Pesan mudah via WhatsApp.</p>
+            <p><Link href="/tentang-nopee" className="btn btn-outline">Tentang Nopee</Link></p>
+          </div>
+        </section>
+        <section className="faq-section">
+          <div className="wrap faq-inner">
+            <div className="section-head">
+              <h2>Pertanyaan tentang Nopee</h2>
+              <p>Seputar brand, produk dan cara pesan di Nopee</p>
+            </div>
+            {FAQ.map((f) => (
+              <div className="faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
           </div>
         </section>
         <section>
