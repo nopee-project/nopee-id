@@ -29,3 +29,7 @@ npm run build
 npm run start   # then curl http://localhost:3000/ etc.
 ```
 Do NOT deploy/push — local rebuild only, until the user approves.
+
+## Upgrade bundle (2027-01-01, user-approved)
+- Product copy cleaned via reversible code overrides in `lib/data.js` (`cleanDescription`/`productAlt`); live DB rows, names, prices, slugs, categories, images and admin unchanged.
+- `/tentang-nopee` brand page (AboutPage JSON-LD), homepage FAQ + FAQPage JSON-LD, descriptive image alt text, footer/header internal links. Sitemap: 19 URLs.
